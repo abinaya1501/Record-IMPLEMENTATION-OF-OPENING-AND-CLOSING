@@ -33,42 +33,38 @@ Use Closing operation
 ### NAME : ABINAYA A
 ### REF NO : 212224230004
 ```python
+
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Read image in grayscale
-image = cv2.imread("Italy P1.jpg", 0)
+# Create a blank image
+image = np.zeros((500, 500, 3), dtype=np.uint8)
 
-if image is None:
-    print("Image not found!")
-else:
-    plt.imshow(image, cmap='gray')
-    plt.title("Original Image")
-    plt.axis("off")
-    plt.show()
+# Add text on the image using cv2.putText
+font = cv2.FONT_HERSHEY_SIMPLEX
+cv2.putText(image, 'Abinaya A', (100, 250), font, 1, (255, 255, 255), 2, cv2.LINE_AA)
 
+# Create a simple square kernel (3x3)
+kernel = np.ones((3, 3), np.uint8)
 
-# Create structuring element
-kernel = np.ones((5, 5), np.uint8)
+# Display the input image
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB for displaying
+plt.title("Input Image with Text")
+plt.axis('off')
 
-# Perform Opening
-opening = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
+# Opening is erosion followed by dilation
+opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
 
-# Display output
-plt.imshow(opening, cmap='gray')
-plt.title("Opening Image")
-plt.axis("off")
-plt.show()
+# Display the result of Opening
+plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB
+plt.title("Opening Operation")
+plt.axis('off')
 
+# Closing is dilation followed by erosion
+closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
 
-# Create structuring element
-kernel = np.ones((5, 5), np.uint8)
-
-# Perform Closing
-closing = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
-
-# Display output
+# Display closing image
 plt.imshow(closing, cmap='gray')
 plt.title("Closing Image")
 plt.axis("off")
